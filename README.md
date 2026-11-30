@@ -6,6 +6,7 @@
 - [协作和模型更新约定](AGENTS.md)
 - [原基线与失败案例](analysis/GPT-001/README.md) · [v1](analysis/GPT-002/README.md) · [v2](analysis/GPT-003/README.md) · [v3](analysis/GPT-004/README.md)
 - [v4 区域生长实验与复现](analysis/GPT-006/README.md) · [v5 小目标恢复](analysis/GPT-007/README.md)
+- [GPT-008 最终评估与通俗总结（baseline 和 v4 的 B/C 总表、改进策略与错例）](analysis/GPT-008/README.md)
 
 ## 运行
 
