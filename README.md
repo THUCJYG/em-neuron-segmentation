@@ -6,6 +6,10 @@
 - [协作和模型更新约定](AGENTS.md)
 - [原基线与失败案例](analysis/GPT-001/README.md) · [v1](analysis/GPT-002/README.md) · [v2](analysis/GPT-003/README.md) · [v3](analysis/GPT-004/README.md)
 
+## 访问与协作
+
+本仓库在 GitHub 公开，任何人都可以浏览和克隆。外部贡献可通过 fork 提交 PR，直接推送需要仓库写权限。项目成员和使用模型协作的贡献者请先阅读 [更新约定](AGENTS.md)。
+
 ## 运行
 
 使用 Python 3.12 和实验配置记录的依赖版本。训练与评估使用 PyTorch、NumPy、SciPy 和 Pillow，绘图还需要 Matplotlib。
