@@ -1,0 +1,105 @@
+{
+  "source": "GPT",
+  "analysis_update": 6,
+  "network_update": 4,
+  "checkpoints": {
+    "v3": {
+      "path": "runs/gpt_v3_final/best.pt",
+      "step": 3000,
+      "parameters": 129127,
+      "sha256": "e06eaf7861791727f049a10608a4ef7d1bbb2567eac1cab9c22ea1bc851ea761"
+    },
+    "v4": {
+      "path": "runs/gpt_v4_final/best.pt",
+      "step": 3000,
+      "parameters": 129127,
+      "sha256": "e0aa7956e6a0962f702348b0667074a4675ddffcaacf824a71e5da0f9c734838"
+    }
+  },
+  "counts": {
+    "v3": {
+      "split": 46,
+      "merge": 41,
+      "small": 45,
+      "small_unmatched": 45,
+      "small_tp50": 0
+    },
+    "v4": {
+      "split": 57,
+      "merge": 44,
+      "small": 45,
+      "small_unmatched": 45,
+      "small_tp50": 0
+    }
+  },
+  "v3_near_matches": {
+    "count": 243,
+    "median_iou_purity_coverage": [
+      0.6523076923076923,
+      1.0,
+      0.7137404580152672
+    ],
+    "reached_75": 173,
+    "previously_strict_lost": 3,
+    "newly_strict": 214
+  },
+  "cases": {
+    "split": {
+      "image": "B_z030_y000_x000",
+      "case_id": "GPT-001-S01",
+      "v3": {
+        "edges": 786,
+        "affinity_errors": 91,
+        "decoded_errors": 323,
+        "best_iou": {
+          "10": 0.6609819294601175
+        },
+        "dominant_pred": {
+          "10": 1
+        }
+      },
+      "v4": {
+        "edges": 786,
+        "affinity_errors": 91,
+        "decoded_errors": 5,
+        "best_iou": {
+          "10": 0.6749745676500508
+        },
+        "dominant_pred": {
+          "10": 1
+        }
+      }
+    },
+    "merge": {
+      "image": "B_z070_y000_x000",
+      "case_id": "GPT-001-M01",
+      "v3": {
+        "edges": 275,
+        "affinity_errors": 186,
+        "decoded_errors": 275,
+        "best_iou": {
+          "6": 0.2640345235067985,
+          "23": 0.47110500519827714
+        },
+        "dominant_pred": {
+          "6": 5,
+          "23": 5
+        }
+      },
+      "v4": {
+        "edges": 275,
+        "affinity_errors": 186,
+        "decoded_errors": 275,
+        "best_iou": {
+          "6": 0.26961217476681393,
+          "23": 0.4861404196310141
+        },
+        "dominant_pred": {
+          "6": 5,
+          "23": 5
+        }
+      }
+    }
+  },
+  "improved": 24
+}

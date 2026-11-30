@@ -1,0 +1,21 @@
+{
+  "steps_completed": 5000,
+  "training_seconds": 173.48217709863093,
+  "wall_seconds": 195.46588090003934,
+  "best_validation_F1_75": 0.444960520204366,
+  "best_validation_F1_50": 0.6753367394333488,
+  "under_two_hours": true,
+  "environment": {
+    "platform": "Windows-11-10.0.26200-SP0",
+    "machine": "AMD64",
+    "processor": "AMD64 Family 26 Model 36 Stepping 0, AuthenticAMD",
+    "logical_cpus": 24,
+    "torch_threads": 4,
+    "python": "3.12.16",
+    "torch": "2.14.1+cu130",
+    "numpy": "2.2.6",
+    "scipy": "1.15.3",
+    "pillow": "13.0.0",
+    "timestamp": "2026-11-30T19:54:59+0800"
+  }
+}

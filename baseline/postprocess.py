@@ -6,7 +6,7 @@ Inference never uses GT labels or a GT foreground mask.
 import numpy as np
 from scipy import ndimage as ndi
 from scipy.sparse import coo_matrix
-from scipy.sparse.csgraph import connected_components
+from scipy.sparse.csgraph import connected_components, dijkstra
 
 
 DEFAULT_DECODER = {"seed_threshold": 0.35, "min_seed_size": 16, "smooth_sigma": 0.6}
@@ -81,7 +81,8 @@ def marker_labels(boundary, seed_threshold, min_seed_size, core_threshold=None,
 
 
 def decode(affinities, seed_threshold=0.35, min_seed_size=16, smooth_sigma=0.6,
-           merge_affinity=None, core_threshold=None, min_core_size=64, rescue_core_size=0):
+           merge_affinity=None, core_threshold=None, min_core_size=64, rescue_core_size=0,
+           growth="ift"):
     if not 0 <= seed_threshold <= 1 or min_seed_size < 1 or smooth_sigma < 0:
         raise ValueError("Expected threshold in [0,1], min_seed_size >= 1 and sigma >= 0")
     if not np.all(np.isfinite(affinities)):
@@ -91,8 +92,24 @@ def decode(affinities, seed_threshold=0.35, min_seed_size=16, smooth_sigma=0.6,
         boundary = ndi.gaussian_filter(boundary, smooth_sigma)
     seeds = marker_labels(boundary, seed_threshold, min_seed_size, core_threshold,
                           min_core_size, rescue_core_size)
-    surface = np.rint(np.clip(boundary, 0, 1) * 65535).astype(np.uint16)
-    instances = ndi.watershed_ift(surface, seeds.astype(np.int32))
+    if growth == "ift":
+        surface = np.rint(np.clip(boundary, 0, 1) * 65535).astype(np.uint16)
+        instances = ndi.watershed_ift(surface, seeds.astype(np.int32))
+    elif growth == "nearest":
+        coords = ndi.distance_transform_edt(seeds == 0, return_distances=False, return_indices=True)
+        instances = seeds[tuple(coords)]
+    elif growth == "geodesic":
+        # Traversing a low-affinity edge costs more than staying inside a neuron.
+        ids = np.arange(seeds.size).reshape(seeds.shape)
+        src = np.r_[ids[:, :-1].ravel(), ids[:-1, :].ravel()]
+        dst = np.r_[ids[:, 1:].ravel(), ids[1:, :].ravel()]
+        prob = np.r_[affinities[0, :, :-1].ravel(), affinities[1, :-1, :].ravel()]
+        graph = coo_matrix((1 + 16 * (1 - prob)**2, (src, dst)), shape=(ids.size, ids.size)).tocsr()
+        _, _, owner = dijkstra(graph, directed=False, indices=np.flatnonzero(seeds),
+                               min_only=True, return_predecessors=True)
+        instances = seeds.ravel()[owner].reshape(seeds.shape)
+    else:
+        raise ValueError(f"Unknown growth method: {growth}")
     if merge_affinity is not None:
         return merge_regions(instances, affinities, merge_affinity)
     return instances.astype(np.int32)
