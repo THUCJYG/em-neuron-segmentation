@@ -1,0 +1,29 @@
+{
+  "source": "GPT",
+  "analysis_update": 7,
+  "network_update": 5,
+  "winner": {
+    "source": "gpt_v4_final",
+    "step": 3000,
+    "padding": 0,
+    "rule": "edge_0.95_4",
+    "small_tp": 17,
+    "small_gt": 45,
+    "small_recall": 0.37777777777777777,
+    "small_pred_fp": 40,
+    "small_pred": 57,
+    "affinity_f1": 0.28243965535351473,
+    "boundary_precision": 0.16777990653539152,
+    "boundary_recall": 0.892085057979715,
+    "F1_50": 0.7572815533980582,
+    "precision_50": 0.718421052631579,
+    "recall_50": 0.8005865102639296,
+    "TP_50": 819,
+    "F1_75": 0.6463245492371706,
+    "precision_75": 0.6131578947368421,
+    "recall_75": 0.6832844574780058,
+    "TP_75": 699,
+    "gt_instances": 1023,
+    "predicted_instances": 1140
+  }
+}

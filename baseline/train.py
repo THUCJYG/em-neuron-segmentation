@@ -4,7 +4,7 @@ import time
 import numpy as np
 import torch
 from affinity import affinity_loss, boundary_dice_loss, coarse_boundary_loss, f1_score
-from data import PROJECT, read_split, sample_batch
+from data import PROJECT, read_split, sample_batch, small_edge_crops
 from engine import evaluate
 from model import SmallUNet
 from postprocess import DEFAULT_DECODER
@@ -35,6 +35,8 @@ def main():
     parser.add_argument("--val-every", type=int, default=1000)
     parser.add_argument("--log-every", type=int, default=100)
     parser.add_argument("--no-augment", action="store_true")
+    parser.add_argument("--focus-small-edges", action="store_true",
+                        help="Use crops containing a small border instance on half of training steps")
     args = parser.parse_args()
     if not np.isfinite(args.long_weight) or args.long_weight < 0:
         parser.error("--long-weight must be finite and nonnegative")
@@ -57,6 +59,7 @@ def main():
     config["environment"] = environment()
     write_json(args.out / "config.json", config)
     training, validation = read_split(args.data, "train"), read_split(args.data, "val")
+    focused = small_edge_crops(training, args.patch_size) if args.focus_small_edges else []
     model = SmallUNet(args.base_channels, args.architecture, args.aux_weight > 0,
                       2 * len(long_distances)).to(args.device)
     optimizer = torch.optim.Adam(model.parameters(), lr=args.lr)
@@ -71,7 +74,8 @@ def main():
         model.train()
         t = time.perf_counter()
         x, target, valid = (v.to(args.device) for v in sample_batch(
-            training, rng, args.patch_size, args.batch_size, not args.no_augment, (1, *long_distances)))
+            focused if focused and rng.random() < .5 else training,
+            rng, args.patch_size, args.batch_size, not args.no_augment, (1, *long_distances)))
         optimizer.zero_grad(set_to_none=True)
         if long_distances:
             logits, coarse, long_logits = model(x, with_auxiliary=bool(args.aux_weight), with_long=True)

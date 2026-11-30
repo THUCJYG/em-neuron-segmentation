@@ -5,7 +5,7 @@
 - [课程任务书](Project%20copy.pdf) · [中文翻译](Project%20copy_任务书_中文翻译.md)
 - [协作和模型更新约定](AGENTS.md)
 - [原基线与失败案例](analysis/GPT-001/README.md) · [v1](analysis/GPT-002/README.md) · [v2](analysis/GPT-003/README.md) · [v3](analysis/GPT-004/README.md)
-- [v4 区域生长实验与复现](analysis/GPT-006/README.md)
+- [v4 区域生长实验与复现](analysis/GPT-006/README.md) · [v5 小目标恢复](analysis/GPT-007/README.md)
 
 ## 运行
 

@@ -82,7 +82,7 @@ def marker_labels(boundary, seed_threshold, min_seed_size, core_threshold=None,
 
 def decode(affinities, seed_threshold=0.35, min_seed_size=16, smooth_sigma=0.6,
            merge_affinity=None, core_threshold=None, min_core_size=64, rescue_core_size=0,
-           growth="ift"):
+           growth="ift", edge_rescue_threshold=None, edge_rescue_min=1):
     if not 0 <= seed_threshold <= 1 or min_seed_size < 1 or smooth_sigma < 0:
         raise ValueError("Expected threshold in [0,1], min_seed_size >= 1 and sigma >= 0")
     if not np.all(np.isfinite(affinities)):
@@ -92,6 +92,23 @@ def decode(affinities, seed_threshold=0.35, min_seed_size=16, smooth_sigma=0.6,
         boundary = ndi.gaussian_filter(boundary, smooth_sigma)
     seeds = marker_labels(boundary, seed_threshold, min_seed_size, core_threshold,
                           min_core_size, rescue_core_size)
+    if edge_rescue_threshold is not None:
+        if not seed_threshold <= edge_rescue_threshold <= 1 or edge_rescue_min < 1:
+            raise ValueError("Invalid border rescue threshold or size")
+        # Sweep levels: a tiny, faint fragment can lack a marker at the main threshold.
+        for level in np.linspace(seed_threshold, edge_rescue_threshold,
+                                 1 if seed_threshold == edge_rescue_threshold else 4):
+            basins, _ = ndi.label(boundary < level)
+            sizes = np.bincount(basins.ravel())
+            keep = (sizes >= edge_rescue_min) & (sizes <= 64)
+            border = np.unique(np.r_[basins[0], basins[-1], basins[:, 0], basins[:, -1]])
+            keep &= np.isin(np.arange(len(sizes)), border)
+            keep[np.unique(basins[seeds > 0])] = False
+            keep[0] = False
+            new, n = ndi.label(keep[basins])
+            if n:
+                mask = new > 0
+                seeds[mask] = new[mask] + seeds.max()
     if growth == "ift":
         surface = np.rint(np.clip(boundary, 0, 1) * 65535).astype(np.uint16)
         instances = ndi.watershed_ift(surface, seeds.astype(np.int32))

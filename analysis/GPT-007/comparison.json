@@ -1,0 +1,88 @@
+{
+  "source": "GPT",
+  "analysis_update": 7,
+  "network_update": 5,
+  "counts": {
+    "v4": {
+      "small_fp": 0,
+      "small_pred": 0,
+      "split_candidates": 57,
+      "merge_candidates": 44,
+      "small_tp": 0,
+      "border_tp": 0
+    },
+    "v5": {
+      "small_fp": 40,
+      "small_pred": 57,
+      "split_candidates": 60,
+      "merge_candidates": 44,
+      "small_tp": 17,
+      "border_tp": 17
+    }
+  },
+  "cases": {
+    "split": {
+      "image": "B_z030_y000_x000",
+      "case_id": "GPT-001-S01",
+      "v4": {
+        "edges": 786,
+        "affinity_errors": 91,
+        "decoded_errors": 5,
+        "best_iou": {
+          "10": 0.6749745676500508
+        },
+        "dominant_pred": {
+          "10": 1
+        }
+      },
+      "v5": {
+        "edges": 786,
+        "affinity_errors": 91,
+        "decoded_errors": 5,
+        "best_iou": {
+          "10": 0.6749745676500508
+        },
+        "dominant_pred": {
+          "10": 1
+        }
+      }
+    },
+    "merge": {
+      "image": "B_z070_y000_x000",
+      "case_id": "GPT-001-M01",
+      "v4": {
+        "edges": 275,
+        "affinity_errors": 186,
+        "decoded_errors": 275,
+        "best_iou": {
+          "6": 0.26961217476681393,
+          "23": 0.4861404196310141
+        },
+        "dominant_pred": {
+          "6": 5,
+          "23": 5
+        }
+      },
+      "v5": {
+        "edges": 275,
+        "affinity_errors": 186,
+        "decoded_errors": 275,
+        "best_iou": {
+          "6": 0.26963050243209763,
+          "23": 0.4861733959405784
+        },
+        "dominant_pred": {
+          "6": 5,
+          "23": 5
+        }
+      }
+    }
+  },
+  "hashes": {
+    "gpt_v4_final": "e0aa7956e6a0962f702348b0667074a4675ddffcaacf824a71e5da0f9c734838",
+    "gpt_v5_final": "7249744c26cc4c77805a8d9d7be39cc4d44fac5b0f458473dde51162e4cc45be",
+    "gpt_v5_focus": "d5e1a2c13640e08ffc973fc97c5fc50433c1ea9a514d260c56d6f2b3e698bea8"
+  },
+  "border": 35,
+  "recovered_images": 13
+}
