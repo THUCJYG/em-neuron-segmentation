@@ -1,0 +1,52 @@
+{
+  "source": "GPT",
+  "record": "GPT-008",
+  "frozen_at": "2026-11-30T20:36:39.756988+08:00",
+  "evaluation_code": "071e47d8a878b8d8624bb3526ff4437d44765196",
+  "manifest_sha256": "093add7e591822f03875edf1cfa32f30ab9cc3089439434eea178a4920923d95",
+  "metrics_code_sha256": "fc4e6e45b9501c75c95855bf8255a27cde2ecdfe3c45a7463299f9eba413b5c0",
+  "split": "test",
+  "device": "cpu",
+  "threads": 4,
+  "methods": {
+    "baseline": {
+      "checkpoint": "runs/baseline_5000/best.pt",
+      "sha256": "414c0a7d18eeb5460747ebaf5b1d574a38621c4d6c1bd579f58204ddf17e5787",
+      "step": 4000,
+      "architecture": "small_unet",
+      "parameters": 121978,
+      "steps": 5000,
+      "seed": 2026,
+      "patch": 128,
+      "batch": 1,
+      "decoder": {
+        "seed_threshold": 0.35,
+        "min_seed_size": 16,
+        "smooth_sigma": 0.6
+      },
+      "views": 1,
+      "padding": 0,
+      "output": "runs/final_test_baseline"
+    },
+    "v4": {
+      "checkpoint": "runs/gpt_v4_final/best.pt",
+      "sha256": "e0aa7956e6a0962f702348b0667074a4675ddffcaacf824a71e5da0f9c734838",
+      "step": 3000,
+      "architecture": "residual_unet",
+      "parameters": 129127,
+      "steps": 5000,
+      "seed": 2026,
+      "patch": 128,
+      "batch": 1,
+      "decoder": {
+        "seed_threshold": 0.5,
+        "min_seed_size": 32,
+        "smooth_sigma": 0.6,
+        "growth": "geodesic"
+      },
+      "views": 8,
+      "padding": 0,
+      "output": "runs/final_test_v4"
+    }
+  }
+}
