@@ -25,6 +25,7 @@ def main():
     parser.add_argument("--dice-weight", type=float, default=0.0,
                         help="Soft Dice loss weight on valid right/down boundary edges")
     parser.add_argument("--lr", type=float, default=0.001)
+    parser.add_argument("--cosine-lr", action="store_true", help="Decay learning rate to 5% over the run")
     parser.add_argument("--long-weight", type=float, default=0.,
                         help="Training-only right/down endpoint affinity loss at distances 4 and 8")
     parser.add_argument("--loss", choices=("balanced_bce", "bce"), default="balanced_bce")
@@ -59,6 +60,8 @@ def main():
     model = SmallUNet(args.base_channels, args.architecture, args.aux_weight > 0,
                       2 * len(long_distances)).to(args.device)
     optimizer = torch.optim.Adam(model.parameters(), lr=args.lr)
+    schedule = (torch.optim.lr_scheduler.CosineAnnealingLR(optimizer, args.steps, eta_min=args.lr * .05)
+                if args.cosine_lr else None)
     rng = np.random.default_rng(args.seed)
     history, best = [], (-1.0, -1.0)
     total_loss, tp, fp, fn, training_seconds = 0.0, 0, 0, 0, 0.0
@@ -90,6 +93,8 @@ def main():
         loss.backward()
         torch.nn.utils.clip_grad_norm_(model.parameters(), 5.0)
         optimizer.step()
+        if schedule is not None:
+            schedule.step()
         with torch.no_grad():
             # Boundary edges (target 0) are the positive class; logit < 0 means p < 0.5.
             mask = valid > 0
