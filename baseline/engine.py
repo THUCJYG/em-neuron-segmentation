@@ -19,15 +19,21 @@ def load_checkpoint(path, device="cpu"):
                       config.get("aux_weight", 0) > 0, 2 * len(config.get("long_distances", []))).to(device)
     model.load_state_dict(checkpoint["model"])
     model.inference_views = config.get("inference_views", 1)
+    model.inference_padding = config.get("inference_padding", 0)
     return model, checkpoint
 
 
 @torch.inference_mode()
 def predict(model, image, device="cpu", views=None):
+    pad = getattr(model, "inference_padding", 0)
+    h, w = image.shape
+    if pad:
+        image = np.pad(image, pad, mode="reflect")
+    roi = np.s_[:, pad:pad+h, pad:pad+w]
     tensor = torch.from_numpy(normalize(image)[None, None]).to(device)
     views = getattr(model, "inference_views", 1) if views is None else views
     if views == 1:
-        return torch.sigmoid(model(tensor))[0].cpu().numpy()
+        return torch.sigmoid(model(tensor))[0].cpu().numpy()[roi]
     if views != 8:
         raise ValueError("Expected one or eight inference views")
     total = torch.zeros((2, *image.shape), device=device)
@@ -46,7 +52,7 @@ def predict(model, image, device="cpu", views=None):
                 down = down.roll(-1, dims=-2)
             aligned = torch.stack((down.T, right.T)) if transpose else torch.stack((right, down))
             total += aligned
-    return (total / views).cpu().numpy()
+    return (total / views).cpu().numpy()[roi]
 
 
 @torch.inference_mode()

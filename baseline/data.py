@@ -29,6 +29,26 @@ def normalize(image):
     return (np.asarray(image, dtype=np.float32) / 255.0 - 0.5) / 0.5
 
 
+def small_edge_crops(samples, patch_size):
+    """Training crops anchored at positive, small IDs on the actual image edge."""
+    crops = []
+    for sample in samples:
+        labels = sample["labels"]
+        h, w = labels.shape
+        if patch_size > min(h, w):
+            raise ValueError("patch_size exceeds the source image")
+        areas = np.bincount(labels.ravel())
+        for gid in np.unique(np.r_[labels[0], labels[-1], labels[:, 0], labels[:, -1]]):
+            if gid == 0 or areas[gid] > 64:
+                continue
+            yy, xx = np.where(labels == gid)
+            y = int(np.clip((yy.min()+yy.max()-patch_size)//2, 0, h-patch_size))
+            x = int(np.clip((xx.min()+xx.max()-patch_size)//2, 0, w-patch_size))
+            region = np.s_[y:y+patch_size, x:x+patch_size]
+            crops.append(dict(image=sample["image"][region], labels=labels[region]))
+    return crops
+
+
 def sample_batch(samples, rng, patch_size=128, batch_size=1, augment=True, distances=(1,)):
     from affinity import make_affinities
     images, targets, masks = [], [], []
