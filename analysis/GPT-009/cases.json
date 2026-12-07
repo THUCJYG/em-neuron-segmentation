@@ -1,0 +1,58 @@
+{
+  "split": {
+    "image": "B_z030_y000_x000",
+    "case_id": "GPT-001-S01",
+    "Baseline": {
+      "edges": 786,
+      "affinity_errors": 74,
+      "decoded_errors": 786,
+      "best_iou": {
+        "10": 0.5995909928028291
+      },
+      "dominant_pred": {
+        "10": 6
+      }
+    },
+    "Core": {
+      "edges": 786,
+      "affinity_errors": 152,
+      "decoded_errors": 1,
+      "best_iou": {
+        "10": 0.7086408589997174
+      },
+      "dominant_pred": {
+        "10": 1
+      }
+    }
+  },
+  "merge": {
+    "image": "B_z070_y000_x000",
+    "case_id": "GPT-001-M01",
+    "Baseline": {
+      "edges": 275,
+      "affinity_errors": 186,
+      "decoded_errors": 275,
+      "best_iou": {
+        "6": 0.2481827622014538,
+        "23": 0.4432743835227076
+      },
+      "dominant_pred": {
+        "6": 2,
+        "23": 2
+      }
+    },
+    "Core": {
+      "edges": 275,
+      "affinity_errors": 153,
+      "decoded_errors": 261,
+      "best_iou": {
+        "6": 0.9621124191676339,
+        "23": 0.8116663725069968
+      },
+      "dominant_pred": {
+        "6": 20,
+        "23": 6
+      }
+    }
+  }
+}
